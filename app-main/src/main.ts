@@ -1,12 +1,13 @@
 import { createApp } from 'vue';
 import './style.css';
-import { AppContainer } from './components/app-container.tsx';
+import { AppContainer } from './components/app-container';
 import { basename } from './constant';
-import { GarfishInit } from './garfishInit';
-import { newRouter } from './router';
+import { newRouter } from './router/router';
 import ElementPlus from 'element-plus';
 import 'element-plus/theme-chalk/index.css';
-
+import { vueBridge } from '@garfish/bridge-vue-v3';
+import Garfish from 'garfish';
+import { GarfishEsModule } from '@garfish/es-module';
 
 // 初始化 Vue 主应用
 const app = createApp(AppContainer);
@@ -18,60 +19,76 @@ app.use(ElementPlus);
 app.use(newRouter(basename));
 
 // 挂载主应用
-app.mount('#app');
-GarfishInit();
+// GarfishInit();
+
 
 // 配置并启动 Garfish 微前端
-/* Garfish.run({
+Garfish.run({
 	basename: '/', // 主应用的基础路径
-	// 主应用的根节点（子应用将挂载到该节点下）
-	domGetter: '#subApp',
-	// 禁用预加载，提高性能
-	disablePreloadApp: false,
+	sandbox: {
+		open: true, // 开启沙箱模式
+	},
 	// 子应用列表
-	apps: appList,
-	// plugins: [garfishRouter()],
+	apps: [
+		{
+			name: 'app-vue3',
+			activeWhen: '/app-vue3', // 当路由匹配 '/vue-app' 时加载子应用
+			entry: 'http://localhost:3100', // html入口
+			domGetter: '#subApp',
+		},
+		{
+			name: 'app-vue3-user',
+			activeWhen: '/app-vue3-user', // 当路由匹配 '/vue-app' 时加载子应用
+			entry: 'http://localhost:3200', // html入口
+			domGetter: '#subApp',
+		},
+		{
+			name: 'vue-app-demo',
+			activeWhen: '/vue-app-demo', // 当路由匹配 '/vue-app' 时加载子应用
+			entry: 'http://localhost:3300', // html入口
+			domGetter: '#subApp',
+		},
+	],
 
 	// 插件列表
 	plugins: [GarfishEsModule()],
 
-	// 主应用在已经打开子应用页面的前提下，跳转子应用的子路由触发子应用的视图更新，默认值为 true
-	autoRefreshApp: true,
+	beforeLoad(appInfo) {
+		console.log('子应用开始加载', appInfo);
+	},
+	afterLoad(appInfo) {
+		console.log('子应用加载完成', appInfo.name);
+	},
+	errorLoadApp(error, appInfo) {
+		console.log('子应用加载异常', appInfo.name);
+		console.error(error);
+	},
+	beforeMount(appInfo) {
+		console.log('子应用开始渲染', appInfo.name);
+	},
+	afterMount(appInfo) {
+		console.log('子应用渲染结束', appInfo.name);
+	},
+	// 提供了该 hook，错误将不会 throw 到文档流中（不会被全局错误监听到），提供给开发者决定如何处理错误
+	errorMountApp(error, appInfo) {
+		console.log('子应用渲染异常', appInfo.name);
+		console.error('xxxx', error);
+	},
+	beforeUnmount(appInfo) {
+		console.log('子应用开始销毁', appInfo.name);
+	},
+	afterUnmount(appInfo) {
+		console.log('子应用销毁结束', appInfo.name);
+	},
+	// 提供了该 hook，错误将不会 throw 到文档流中（不会被全局错误监听到），提供给开发者决定如何处理错误
+	errorUnmountApp(error, appInfo) {
+		console.log('子应用销毁异常', appInfo.name);
+		console.error(error);
+	},
+});
 
 
-	// 生命周期钩子：子应用开始加载前
-	beforeLoad(appInfo: interfaces.AppInfo) {
-		console.log('子应用开始加载: beforeLoad', appInfo);
-		return Promise.resolve();
-	},
-	// 生命周期钩子：子应用加载完成后
-	afterLoad(appInfo: interfaces.AppInfo, appInstance: any) {
-		console.log('子应用加载完成: afterLoad', appInfo, appInstance);
-		return Promise.resolve();
-	},
-	// 生命周期钩子：子应用挂载前
-	beforeMount(appInfo: interfaces.AppInfo, appInstance: any) {
-		console.log('子应用挂载前: beforeMount', appInfo, appInstance);
-		return Promise.resolve();
-	},
-	// 生命周期钩子：子应用挂载后
-	afterMount(appInfo: interfaces.AppInfo, appInstance: any) {
-		console.log('子应用挂载完成: afterMount', appInfo, appInstance);
-		return Promise.resolve();
-	},
-	// 生命周期钩子：子应用卸载前
-	beforeUnmount(appInfo: interfaces.AppInfo, appInstance: any) {
-		console.log('子应用卸载前: beforeUnmount', appInfo, appInstance);
-		return Promise.resolve();
-	},
-	// 生命周期钩子：子应用卸载后
-	afterUnmount(appInfo: interfaces.AppInfo, appInstance: any) {
-		console.log('子应用卸载完成: afterUnmount', appInfo, appInstance);
-		return Promise.resolve();
-	},
-	// 错误处理
-	onError(error: Error) {
-		console.error('微前端错误:', error);
-	},
-}); */
+app.mount('#app');
+
+
 

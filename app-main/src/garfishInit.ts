@@ -3,11 +3,6 @@ import { Config } from './config';
 
 
 export const GarfishInit = () => {
-	Garfish.setExternal({
-
-	});
-
-
 	Garfish.channel.on('event', (msg: string) => {
 		console.log(`主应用收到消息：${ msg }`);
 	});
