@@ -13,10 +13,12 @@ export const GarfishInit = () => {
 	});
 
 	Garfish.router.beforeEach((to, from, next) => {
+		console.log('beforeEach: to',to);
 		next();
 	});
 
 	Garfish.router.afterEach((to, from, next) => {
+		console.log('afterEach: to',to);
 		next();
 	});
 

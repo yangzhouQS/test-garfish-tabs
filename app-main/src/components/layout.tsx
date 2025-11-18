@@ -55,7 +55,7 @@ export const Layout = defineComponent({
 		};
 
 		onMounted(() => {
-			GarfishInit();
+
 		});
 
 		return () => (

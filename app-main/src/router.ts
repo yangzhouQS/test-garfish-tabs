@@ -29,9 +29,20 @@ export function newRouter(basename: string): Router {
 			},
 			// 子应用路由占位，实际由 Garfish 控制
 			{
-				path: '/app-vue3*',
+				path: '/app-vue3/:pathMatch(.*)*',
 				name: 'appVue3',
-				component: SubappContainer
+				component: SubappContainer,
+				meta: {
+					title: 'Vue3 子应用',
+				},
+			},
+			{
+				path: '/app-vue3-user/:pathMatch(.*)*',
+				name: 'appVue3User',
+				component: SubappContainer,
+				meta: {
+					title: 'Vue3 User 子应用',
+				},
 			}
 		],
 	});

@@ -15,6 +15,9 @@ export const SubappContainer = defineComponent({
 		return () => {
 			return (
 				<div class="SubappContainer">
+					<el-alert>
+						子应用加载中...
+					</el-alert>
 					<div id="submodule">
 						子应用容器
 					</div>

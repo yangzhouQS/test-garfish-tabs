@@ -17,5 +17,8 @@ export default defineConfig({
 		port: port, // 子应用端口
 		cors: true, // 允许跨域（关键！）
 		origin: `http://localhost:${port}`, // 设置 origin
+		headers: {
+			'Access-Control-Allow-Origin': '*',
+		},
 	},
 });

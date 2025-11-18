@@ -1,26 +1,25 @@
 import { createApp } from 'vue';
 import './style.css';
-import { appList } from './app-list.ts';
 import { AppContainer } from './components/app-container.tsx';
 import { basename } from './constant';
-import { newRouter } from './router.ts';
-import Garfish from 'garfish';
-import type { interfaces } from 'garfish';
+import { GarfishInit } from './garfishInit';
+import { newRouter } from './router';
 import ElementPlus from 'element-plus';
 import 'element-plus/theme-chalk/index.css';
-import {GarfishEsModule} from '@garfish/es-module'
-// import { router as garfishRouter } from '@garfish/router';
+
 
 // 初始化 Vue 主应用
 const app = createApp(AppContainer);
 
 
+console.log(`mian-basename = ${basename}`);
 // 注册 Vue 插件
 app.use(ElementPlus);
 app.use(newRouter(basename));
 
 // 挂载主应用
 app.mount('#app');
+GarfishInit();
 
 // 配置并启动 Garfish 微前端
 /* Garfish.run({

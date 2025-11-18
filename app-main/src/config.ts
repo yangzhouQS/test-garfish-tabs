@@ -37,6 +37,7 @@ let defaultConfig: RunInfo = {
   disablePreloadApp: true,
 
   // sandbox用于配置子应用沙箱的运行参数，当配置 sandbox 为 false 时表示关闭沙箱
+  // 开发环境下建议关闭沙箱或使用快照沙箱，避免 VM 沙箱解析现代语法出错
   sandbox: {
     // disableElementtiming: true,
     //  strictIsolation 表明是否开启开启严格隔离，开启严格隔离后，子应用的渲染节点将会开启 Shadow DOM close 模式，
@@ -54,9 +55,9 @@ let defaultConfig: RunInfo = {
       }),
     ],
 
-    // 默认值为 false. snapshot 表明是否开启快照沙箱，默认情况下关闭快照沙箱，使用 VM 沙箱（VM 沙箱支持多实例）
-    // 当使用 loadApp 手动挂载子应用时，请确保 snapshot 设置为 false
-    snapshot: false,
+    // 开启快照沙箱，避免 VM 沙箱解析现代 JavaScript 语法错误
+    // 快照沙箱通过 diff 方式隔离全局变量，对现代语法兼容性更好
+    snapshot: true,
   },
 
   // autoRefreshApp: 主应用在已经打开子应用页面的前提下，跳转子应用的子路由触发子应用的视图更新，默认值为 true
@@ -141,7 +142,7 @@ let defaultConfig: RunInfo = {
 
   // 在路由发生变化时并且未匹配到任何子应用时触发
   onNotMatchRouter(path) {
-    // console.log('子应用路由未匹配', path);
+    console.log('子应用路由未匹配', path);
   },
 
   // customRender(data) {

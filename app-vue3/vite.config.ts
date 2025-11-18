@@ -14,22 +14,9 @@ export default defineConfig(() => {
 			port: port, // 子应用端口
 			cors: true, // 允许跨域（关键！）
 			origin: `http://localhost:${ port }`, // 设置 origin
-		},
-		build: {
-			target: 'es2015',
-			lib: {
-				entry: "./src/main.ts",
-				name: 'app-vue3',
-				formats: ['umd'],
-				fileName: () => 'main.js'
+			headers: {
+				'Access-Control-Allow-Origin': '*',
 			},
-			rollupOptions: {
-				output: {
-					// 确保 UMD 包裹格式正确
-					format: 'umd',
-					interop: 'auto'
-				}
-			}
 		},
 	};
 });
