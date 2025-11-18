@@ -17,21 +17,15 @@ const routes = [
 	{ path: '/toDoList', component: TodoList },
 ];
 
-function createRouterWithBasename(basename: string = '/') {
+function createRouterWithBasename(basename: string | undefined) {
+	console.log(`basename ----- ${ basename }`);
 	return createRouter({
 		history: createWebHistory(basename),
 		routes,
 	});
 }
 
-// 创建独立运行时的路由实例
-const standaloneRouter = createRouterWithBasename();
 
-
-/**
- * Garfish 子应用 Provider
- * 主应用会调用这个 provider 来加载子应用
- */
 const bridge = vueBridge({
 	createApp,
 	rootComponent: App,
@@ -45,9 +39,9 @@ const bridge = vueBridge({
 	}, */
 	// 注册 Vue 实例的插件（路由、状态管理等）
 	handleInstance: (vueInstance: AppType, { basename, dom, appName, props, appInfo }) => {
-		console.log('==============app-vue3============',basename, dom, appName, props, appInfo);
+		console.log('==============app-vue3============', basename, dom, appName, props, appInfo);
 		// 注册路由器，使用主应用传入的 basename
-		vueInstance.use(createRouterWithBasename(basename || '/app-vue3'));
+		vueInstance.use(createRouterWithBasename('/app-vue3-config'));
 
 		// 可以接收主应用传递的 props
 		if (props?.data) {
@@ -66,5 +60,5 @@ const bootstrap = () => {
 };
 bootstrap();
 
-export const provider = bridge //主应用会探查到 provider 并渲染子应用
+export const provider = bridge; //主应用会探查到 provider 并渲染子应用
 

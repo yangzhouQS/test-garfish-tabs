@@ -4,10 +4,8 @@ export const Home = defineComponent({
 	name: 'Home',
 	props: {},
 	setup() {
-
 		onMounted(() => {
 			console.log('1111111111111111111');
-			debugger;
 		});
 
 		return () => {

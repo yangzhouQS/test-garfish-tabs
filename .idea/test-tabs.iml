@@ -5,16 +5,16 @@
       <excludeFolder url="file://$MODULE_DIR$/.tmp" />
       <excludeFolder url="file://$MODULE_DIR$/app-main/node_modules" />
       <excludeFolder url="file://$MODULE_DIR$/app-vue3-user/node_modules" />
-      <excludeFolder url="file://$MODULE_DIR$/app-vue3/node_modules" />
       <excludeFolder url="file://$MODULE_DIR$/node_modules" />
       <excludeFolder url="file://$MODULE_DIR$/temp" />
       <excludeFolder url="file://$MODULE_DIR$/tmp" />
+      <excludeFolder url="file://$MODULE_DIR$/app-vue3-config/node_modules" />
       <excludeFolder url="file://$MODULE_DIR$/vue-app-demo/node_modules" />
       <excludeFolder url="file://$MODULE_DIR$/vue-app/node_modules" />
     </content>
     <content url="file://$MODULE_DIR$/app-main/node_modules" />
+    <content url="file://$MODULE_DIR$/app-vue3-config/node_modules" />
     <content url="file://$MODULE_DIR$/app-vue3-user/node_modules" />
-    <content url="file://$MODULE_DIR$/app-vue3/node_modules" />
     <content url="file://$MODULE_DIR$/node_modules" />
     <content url="file://$MODULE_DIR$/vue-app-demo/node_modules" />
     <content url="file://$MODULE_DIR$/vue-app/node_modules" />

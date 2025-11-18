@@ -1,8 +1,6 @@
 import { defineComponent, reactive, onMounted } from 'vue';
-import { appList, AppConfig } from '../app-list.ts';
-// import Garfish from 'garfish';
+import { appList, AppConfig } from '../app-list';
 import { useRouter } from 'vue-router';
-import { GarfishInit } from '../garfishInit';
 
 /**
  * 布局组件
@@ -116,7 +114,6 @@ export const Layout = defineComponent({
 						</div>
 					) }
 				</div>
-				<div id="submodule"></div>
 			</div>
 		);
 	},

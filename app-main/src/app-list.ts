@@ -11,15 +11,16 @@ export interface AppConfig extends interfaces.AppInfo {
 // 子应用列表配置
 export const appList: AppConfig[] = [
 	{
-		name: 'app-vue3', // 子应用唯一标识（必填）
+		name: 'app-vue3-config', // 子应用唯一标识（必填）
 		entry: 'http://localhost:3100/', // 子应用入口（HTML 地址，必填）
-		activeWhen: '/app-vue3', // 路由匹配时激活该子应用（可选，支持数组）
+		activeWhen: '/app-vue3-config', // 路由匹配时激活该子应用（可选，支持数组）
 		props: {
-			basename: '/app-vue3',
+			basename: '/app-vue3-config',
 			data: {
-				userInfo: '应用信息 - app-vue3 应用',
+				userInfo: 'config自定义配置应用',
 			},
 		},
+		domGetter: '#subApp',
 	},
 	{
 		name: 'app-vue3-user', // 第二个子应用
@@ -31,6 +32,7 @@ export const appList: AppConfig[] = [
 				userInfo: '主应用用户信息 - User应用',
 			},
 		},
+		domGetter: '#subApp',
 	},
 	{
 		name: 'vue-app-demo', // 第二个子应用
@@ -42,5 +44,6 @@ export const appList: AppConfig[] = [
 				userInfo: '主应用用户信息 - vue-app-demo 应用',
 			},
 		},
+		domGetter: '#subApp',
 	},
 ];

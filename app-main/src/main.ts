@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import './style.css';
+import { appList } from './app-list';
 import { AppContainer } from './components/app-container';
 import { basename } from './constant';
 import { newRouter } from './router/router';
@@ -18,10 +19,6 @@ console.log(`mian-basename = ${basename}`);
 app.use(ElementPlus);
 app.use(newRouter(basename));
 
-// 挂载主应用
-// GarfishInit();
-
-
 // 配置并启动 Garfish 微前端
 Garfish.run({
 	basename: '/', // 主应用的基础路径
@@ -29,10 +26,11 @@ Garfish.run({
 		open: true, // 开启沙箱模式
 	},
 	// 子应用列表
-	apps: [
+	apps: appList,
+	/* apps: [
 		{
-			name: 'app-vue3',
-			activeWhen: '/app-vue3', // 当路由匹配 '/vue-app' 时加载子应用
+			name: 'app-vue3-config',
+			activeWhen: '/app-vue3-config', // 当路由匹配 '/vue-app' 时加载子应用
 			entry: 'http://localhost:3100', // html入口
 			domGetter: '#subApp',
 		},
@@ -48,7 +46,7 @@ Garfish.run({
 			entry: 'http://localhost:3300', // html入口
 			domGetter: '#subApp',
 		},
-	],
+	], */
 
 	// 插件列表
 	plugins: [GarfishEsModule()],

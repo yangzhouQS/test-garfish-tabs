@@ -22,11 +22,11 @@ const routes = [
 	},
 	// 子应用路由占位，实际由 Garfish 控制
 	{
-		path: '/app-vue3/:pathMatch(.*)*',
-		name: 'app-vue3',
+		path: '/app-vue3-config/:pathMatch(.*)*',
+		name: 'app-vue3-config',
 		component: SubAppContainer,
 		meta: {
-			title: 'Vue3 子应用',
+			title: '测试配置子应用',
 		},
 	},
 	{
