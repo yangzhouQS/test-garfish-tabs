@@ -1,4 +1,5 @@
 import { defineComponent, onMounted } from 'vue';
+import { ConfigDemo } from './config-demo.tsx';
 
 export const Home = defineComponent({
 	name: 'Home',
@@ -9,11 +10,9 @@ export const Home = defineComponent({
 		});
 
 		return () => {
-			return (
-				<div class="home">
-					app-vue3: Home
-				</div>
-			);
+			return <div class="home">
+				我是首页
+			</div>;
 		};
 	},
 });

@@ -62,13 +62,6 @@ export const provider = () => {
 	});
 };
 
-// 开发环境下暴露 provider 到全局，供 Garfish 调用
-// 注意：需要在模块加载后立即暴露，不能等待 __GARFISH__ 标记
-window['app-vue3-user'] = {
-	provider,
-};
-console.log('[子应用 app-vue3-user] provider 已暴露到 window["app-vue3-user"]', window['app-vue3-user']);
-
 /**
  * 子应用独立运行逻辑
  * 当不在 Garfish 环境中时，子应用可以独立运行

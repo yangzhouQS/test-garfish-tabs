@@ -1,60 +1,52 @@
-import { vueBridge, type optionsType } from '@garfish/bridge-vue-v3';
-import { createApp, h } from 'vue';
+import { vueBridge } from '@garfish/bridge-vue-v3';
+import { createApp } from 'vue';
 import './style.css';
 import { createRouter, createWebHistory } from 'vue-router';
 import App from './App.vue';
-import { Home } from './components/home';
-import type { App as AppType } from 'vue';
+import { ConfigDemo } from './components/config-demo.tsx';
+import { Home } from './components/home.tsx';
+import { MainPage } from './components/main-page.tsx';
 import { TodoList } from './components/todo-list.tsx';
-
-// 判断是否被 Garfish 微前端接管
-const inMicro = (window as any).__GARFISH__ === true;
+import ElementPlus from 'element-plus';
+import 'element-plus/theme-chalk/index.css';
 
 // 子应用路由配置
 const routes = [
-	{ path: '/', redirect: '/home' },
-	{ path: '/home', component: Home },
-	{ path: '/toDoList', component: TodoList },
+	{ path: '/', component: MainPage },
+	{ path: '/home', name: 'home', component: Home },
+	{ path: '/todo-list', component: TodoList },
+	{ path: '/config-demo', component: ConfigDemo },
 ];
 
 function createRouterWithBasename(basename: string | undefined) {
 	console.log(`basename ----- ${ basename }`);
-	return createRouter({
+	const router = createRouter({
 		history: createWebHistory(basename),
 		routes,
 	});
+	return router;
 }
 
 
 const bridge = vueBridge({
+	// 传入 Vue 的根组件
 	createApp,
 	rootComponent: App,
-	/*
-	appOptions: ({ basename, dom, appName, props }) => {
-		console.log('[子应用 appVue3] 初始化参数:', { basename, dom, appName, props });
-		return {
-			el: dom ? dom.querySelector('#app') : '#app',
-			render: () => h(App),
-		};
-	}, */
 	// 注册 Vue 实例的插件（路由、状态管理等）
-	handleInstance: (vueInstance: AppType, { basename, dom, appName, props, appInfo }) => {
-		console.log('==============app-vue3============', basename, dom, appName, props, appInfo);
+	handleInstance: (vueInstance, props) => {
+		// 在这里可以对 app 实例做一些处理，比如添加插件或状态管理
+		console.log(vueInstance, props);
+		// vueInstance.use(ElementPlus);
 		// 注册路由器，使用主应用传入的 basename
 		vueInstance.use(createRouterWithBasename('/app-vue3-config'));
-
-		// 可以接收主应用传递的 props
-		if (props?.data) {
-			console.log('[子应用 appVue3] 接收到主应用数据:', props.data);
-		}
 	},
 });
 
-const bootstrap = () => {
-	if (!inMicro) {
+const bootstrap = async () => {
+	if (!window.__GARFISH__) {
 		console.log('[子应用 appVue3] 独立运行模式');
 		const app = createApp(App);
-		app.use(standaloneRouter);
+		app.use(createRouterWithBasename('/'));
 		app.mount('#app');
 	}
 };

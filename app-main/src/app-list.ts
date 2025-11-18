@@ -41,7 +41,7 @@ export const appList: AppConfig[] = [
 		props: {
 			basename: '/vue-app-demo',
 			data: {
-				userInfo: '主应用用户信息 - vue-app-demo 应用',
+				userInfo: '主应用信息 - vue-app-demo 应用',
 			},
 		},
 		domGetter: '#subApp',

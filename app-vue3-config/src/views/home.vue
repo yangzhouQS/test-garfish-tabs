@@ -1,0 +1,1 @@
+<template>vue-app ccccc</template>
