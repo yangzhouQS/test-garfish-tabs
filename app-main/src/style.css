@@ -1,0 +1,433 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* 主应用样式 */
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* 布局样式 */
+.layout {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 导航栏样式 */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .title {
+    color: white;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.navbar .nav-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* 子应用容器样式 */
+.sub-app-container {
+    flex: 1;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+/* 欢迎页面样式 */
+.welcome-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-container h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.welcome-container p {
+    color: #666;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.info-card {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.info-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-card li {
+    padding: 8px 0;
+    color: #666;
+    border-bottom: 1px solid #eee;
+}
+
+.info-card li:last-child {
+    border-bottom: none;
+}
+
+/* Garfish 容器 */
+#garfish-container {
+    width: 100%;
+    min-height: calc(100vh - 200px);
+}
+
+/* ==================== About 页面样式 ==================== */
+.about-page {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+}
+
+/* 头部横幅 */
+.about-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 40px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.about-header .logo {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.about-header .title {
+    font-size: 64px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.about-header .subtitle {
+    font-size: 24px;
+    margin: 0 0 15px 0;
+    opacity: 0.95;
+}
+
+.about-header .description {
+    font-size: 18px;
+    margin: 0 0 40px 0;
+    opacity: 0.9;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* 标签页 */
+.about-tabs {
+    max-width: 1400px;
+    margin: -40px auto 40px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.custom-tabs {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+/* 核心特性 */
+.features-section {
+    padding: 40px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 40px 0;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    border: 2px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #667eea;
+}
+
+.feature-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.feature-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 15px 0;
+}
+
+.feature-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 优势说明 */
+.advantages-section {
+    padding: 40px 0;
+    background: #f8f9fa;
+    margin: 40px -40px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.advantages-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.advantage-card {
+    padding: 25px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.advantage-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+}
+
+.advantage-card h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 0 0 15px 0;
+}
+
+.advantage-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* 对比表格 */
+.comparison-section {
+    padding: 40px 0;
+}
+
+.comparison-intro {
+    text-align: center;
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 40px 0;
+    line-height: 1.8;
+}
+
+.comparison-table {
+    margin-bottom: 40px;
+}
+
+.highlight-garfish {
+    color: #667eea;
+    font-weight: 600;
+    padding: 4px 8px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 4px;
+}
+
+.comparison-details {
+    margin-top: 40px;
+}
+
+.comparison-details h3 {
+    font-size: 24px;
+    color: #333;
+    margin: 0 0 20px 0;
+}
+
+.comparison-details ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.comparison-details li {
+    margin: 8px 0;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 适用场景 */
+.scenarios-section {
+    padding: 40px 0;
+}
+
+.scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.scenario-card {
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+}
+
+.scenario-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.scenario-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+}
+
+.scenario-card h3 {
+    font-size: 20px;
+    color: #333;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+}
+
+.scenario-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* 底部信息 */
+.about-footer {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+    padding: 0 40px;
+}
+
+.about-footer h3 {
+    font-size: 24px;
+    color: #333;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    text-decoration: none;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color: #213547;
+        background-color: #ffffff;
+    }
+
+    a:hover {
+        color: #747bff;
+    }
+
+    button {
+        background-color: #f9f9f9;
+    }
+}

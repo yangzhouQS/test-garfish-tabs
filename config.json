@@ -1,0 +1,14 @@
+{
+  "app-main": {
+    "pkgName": "vue3-app-main",
+    "port": 3600
+   },
+  "app-vue3": {
+    "pkgName": "app-vue3",
+    "port": 3100
+  },
+  "app-vue3-user": {
+    "pkgName": "app-vue3-user",
+    "port": 3200
+   }
+}
