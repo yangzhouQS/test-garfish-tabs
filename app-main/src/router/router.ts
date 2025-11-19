@@ -11,6 +11,33 @@ const routes = [
 		meta: {
 			title: '首页',
 		},
+		children: [
+			// 子应用路由占位，实际由 Garfish 控制
+			{
+				path: '/app-vue3-config/:pathMatch(.*)*',
+				name: 'app-vue3-config',
+				component: SubAppContainer,
+				meta: {
+					title: '测试配置子应用',
+				},
+			},
+			{
+				path: '/app-vue3-user/:pathMatch(.*)*',
+				name: 'appVue3User',
+				component: SubAppContainer,
+				meta: {
+					title: 'Vue3 User 子应用',
+				},
+			},
+			{
+				path: '/vue-app-demo/:pathMatch(.*)*',
+				name: 'vue-app-demo',
+				component: SubAppContainer,
+				meta: {
+					title: 'Vue3 User 子应用',
+				},
+			},
+		]
 	},
 	{
 		path: '/about',
@@ -20,31 +47,7 @@ const routes = [
 			title: '关于',
 		},
 	},
-	// 子应用路由占位，实际由 Garfish 控制
-	{
-		path: '/app-vue3-config/:pathMatch(.*)*',
-		name: 'app-vue3-config',
-		component: SubAppContainer,
-		meta: {
-			title: '测试配置子应用',
-		},
-	},
-	{
-		path: '/app-vue3-user/:pathMatch(.*)*',
-		name: 'appVue3User',
-		component: SubAppContainer,
-		meta: {
-			title: 'Vue3 User 子应用',
-		},
-	},
-	{
-		path: '/vue-app-demo/:pathMatch(.*)*',
-		name: 'vue-app-demo',
-		component: SubAppContainer,
-		meta: {
-			title: 'Vue3 User 子应用',
-		},
-	},
+
 ]
 
 /**

@@ -15,7 +15,7 @@ export const HomePage = defineComponent({
 		return () => {
 			return (
 				<div class="home-page">
-					component: HomePage vue3-user
+					component: HomePage vue3-user xxx
 				</div>
 			);
 		};

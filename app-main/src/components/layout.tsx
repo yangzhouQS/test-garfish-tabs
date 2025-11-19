@@ -109,6 +109,7 @@ export const Layout = defineComponent({
 									<li>主应用端口：3600</li>
 									<li>子应用 appVue3： http://localhost:3100</li>
 									<li>子应用 appVue3User： http://localhost:3200</li>
+									<li>子应用 vueDemo： http://localhost:3300</li>
 								</ul>
 							</el-card>
 						</div>
